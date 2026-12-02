@@ -615,16 +615,18 @@ function Product({ product, go, wishes, toggleWish, addProduct }: {
 }) {
   const [qty, setQty] = useState(1);
   const liked = wishes.includes(product.title);
+  const galleryImages = product.galleryImages ?? [product.image, photos.climb];
   return (
     <div className="shell page">
       <Back onClick={() => go("shop")} label="Back to shop" />
       <div className="product-detail">
-        <div className="product-gallery">
-          <img src={product.image} alt={"Activity photo for " + product.title} />
-          <div>
-            <img src={product.image} alt="" />
-            <img src={photos.climb} alt="" />
-          </div>
+        <div className={galleryImages.length ? "product-gallery" : "product-gallery single-photo"}>
+          <img src={product.image} alt={product.imageAlt ?? product.title} />
+          {galleryImages.length > 0 && (
+            <div>
+              {galleryImages.map((image, index) => <img key={index} src={image} alt="" />)}
+            </div>
+          )}
         </div>
         <div className="product-info">
           <span className="type-badge static">

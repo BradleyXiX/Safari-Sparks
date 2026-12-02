@@ -1075,6 +1075,9 @@ nav button.active:after {
   gap: 12px;
   margin-top: 12px;
 }
+.product-gallery.single-photo > img {
+  height: auto;
+}
 .product-gallery > div img {
   height: 130px;
   width: 100%;

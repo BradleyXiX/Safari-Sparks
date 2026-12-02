@@ -2,6 +2,7 @@ import climbingPhoto from "./assets/kids/climbing.png";
 import creativePhoto from "./assets/kids/creative.png";
 import ropesPhoto from "./assets/kids/ropes.png";
 import sciencePhoto from "./assets/kids/science.png";
+import animalSetPhoto from "./assets/safari-animal-set.jpg";
 
 export const photos = {
   climb: climbingPhoto,
@@ -90,7 +91,9 @@ export const products = [
   { title: "Zuri Water Bottle", type: "My Stuff", filter: "Gear", age: "All ages", price: 1200, image: photos.ropes,
     description: "Take Zuri along with a reusable bottle for your next adventure.",
     contents: ["Reusable water bottle", "Flip-top lid"] },
-  { title: "Safari Animal Set", type: "Toy", filter: "Toys", age: "8+", price: 1100, image: photos.ropes,
+  { title: "Safari Animal Set", type: "Toy", filter: "Toys", age: "8+", price: 1100, image: animalSetPhoto,
+    imageAlt: "Six safari animal figurines: an elephant, giraffe, zebra, lion, rhinoceros, and buffalo",
+    galleryImages: [],
     description: "Make up your own safari stories with a set of animal figures.",
     contents: ["Safari animal figures", "Picture checklist"] },
   { title: "Safari Party Pack", type: "Party pack", filter: "Party packs", age: "8+", price: 1600, image: photos.play,
