@@ -3,6 +3,9 @@ import creativePhoto from "./assets/kids/creative.png";
 import ropesPhoto from "./assets/kids/ropes.png";
 import sciencePhoto from "./assets/kids/science.png";
 import animalSetPhoto from "./assets/safari-animal-set.jpg";
+import bottlePhoto from "./assets/products/zuri-water-bottle.jpg";
+import partyPackPhoto from "./assets/products/safari-party-pack.jpg";
+import robotKitPhoto from "./assets/products/build-a-bot-kit.jpg";
 
 export const photos = {
   climb: climbingPhoto,
@@ -80,25 +83,32 @@ export const items: Activity[] = [
 
 export const products = [
   { title: "Mega Slime Lab", type: "Science kit", filter: "Science kits", age: "8+", price: 1850, image: photos.course,
+    imageAlt: "Children doing a slime science experiment",
     description: "Make three wild slime textures and discover the science that makes them stretch.",
     contents: ["Everything for 6 experiments", "Easy picture instructions", "Safety goggles included"] },
-  { title: "Build-a-Bot Kit", type: "Science kit", filter: "Science kits", age: "10+", price: 2400, image: photos.climb,
+  { title: "Build-a-Bot Kit", type: "Science kit", filter: "Science kits", age: "10+", price: 2400, image: robotKitPhoto,
+    showFullImage: true,
+    imageAlt: "An assembled example robot beside kit parts, a motor, an illustrated guide, and three challenge cards",
     description: "Build a moving robot and see how its parts work together.",
-    contents: ["Robot parts and motor", "Picture assembly guide", "Three build challenges"] },
+    contents: ["Parts and motor to build one wheeled robot", "Illustrated assembly guide", "3 build challenge cards"] },
   { title: "Safari Art Box", type: "Craft kit", filter: "Craft kits", age: "8+", price: 1450, image: photos.play,
+    imageAlt: "Children making safari-themed art",
     description: "Paint, draw and make your own safari scene.",
     contents: ["Paints and brushes", "Safari stencils", "Activity cards"] },
-  { title: "Zuri Water Bottle", type: "My Stuff", filter: "Gear", age: "All ages", price: 1200, image: photos.ropes,
+  { title: "Zuri Water Bottle", type: "My Stuff", filter: "Gear", age: "All ages", price: 1200, image: bottlePhoto,
+    showFullImage: true,
+    imageAlt: "A sage green water bottle with an orange flip lid and a zebra face",
     description: "Take Zuri along with a reusable bottle for your next adventure.",
-    contents: ["Reusable water bottle", "Flip-top lid"] },
+    contents: ["1 reusable Zuri water bottle", "Orange flip-top lid (attached)"] },
   { title: "Safari Animal Set", type: "Toy", filter: "Toys", age: "8+", price: 1100, image: animalSetPhoto,
     imageAlt: "Six safari animal figurines: an elephant, giraffe, zebra, lion, rhinoceros, and buffalo",
-    galleryImages: [],
     description: "Make up your own safari stories with a set of animal figures.",
-    contents: ["Safari animal figures", "Picture checklist"] },
-  { title: "Safari Party Pack", type: "Party pack", filter: "Party packs", age: "8+", price: 1600, image: photos.play,
+    contents: ["6 safari animal figures: elephant, giraffe, zebra, lion, rhino, and buffalo"] },
+  { title: "Safari Party Pack", type: "Party pack", filter: "Party packs", age: "8+", price: 1600, image: partyPackPhoto,
+    showFullImage: true,
+    imageAlt: "Safari animal paper masks with stickers and an illustrated activity card",
     description: "Set up a safari-themed activity table for your next celebration.",
-    contents: ["Party activity cards", "Safari stickers", "Paper masks"] },
+    contents: ["3 paper animal masks: zebra, giraffe, and lion", "1 sheet of safari stickers", "1 illustrated party activity card"] },
 ];
 
 export type ShopProduct = (typeof products)[number];

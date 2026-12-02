@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { bookingDates, categories, items, kes, photos, products, type Activity, type CartLine, type Order, type ShopProduct } from "./catalog";
+import { bookingDates, categories, items, kes, products, type Activity, type CartLine, type Order, type ShopProduct } from "./catalog";
 import { useLocalState } from "./useLocalState";
 import Checkout from "./Checkout";
 import { Icon, Zebra, type IconName } from "./illustrations";
@@ -584,7 +584,7 @@ function Shop({ wishes, toggleWish, addProduct, openProduct, savedOnly }: {
             >
               <Icon name="heart" filled={wishes.includes(p.title)} />
             </button>
-            <button className="product-img" aria-label={"View " + p.title} onClick={() => openProduct(p)}>
+            <button className={p.showFullImage ? "product-img full-photo" : "product-img"} aria-label={"View " + p.title} onClick={() => openProduct(p)}>
               <img src={p.image} alt="" />
               <span>{p.age}</span>
             </button>
@@ -615,18 +615,12 @@ function Product({ product, go, wishes, toggleWish, addProduct }: {
 }) {
   const [qty, setQty] = useState(1);
   const liked = wishes.includes(product.title);
-  const galleryImages = product.galleryImages ?? [product.image, photos.climb];
   return (
     <div className="shell page">
       <Back onClick={() => go("shop")} label="Back to shop" />
       <div className="product-detail">
-        <div className={galleryImages.length ? "product-gallery" : "product-gallery single-photo"}>
-          <img src={product.image} alt={product.imageAlt ?? product.title} />
-          {galleryImages.length > 0 && (
-            <div>
-              {galleryImages.map((image, index) => <img key={index} src={image} alt="" />)}
-            </div>
-          )}
+        <div className="product-gallery">
+          <img src={product.image} alt={product.imageAlt} />
         </div>
         <div className="product-info">
           <span className="type-badge static">

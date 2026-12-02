@@ -1,7 +1,7 @@
 import { useState } from "react";
 import QRCode from "qrcode-terminal/vendor/QRCode/index.js";
 import { Icon, Zebra } from "./illustrations";
-import { kes, type CartLine, type Order } from "./catalog";
+import { kes, products, type CartLine, type Order } from "./catalog";
 
 type Props = {
   lines: CartLine[];
@@ -93,7 +93,7 @@ export default function Checkout({ lines, receipt, remove, completeOrder, browse
           <div>
             {lines.map((line) => (
               <article className="cart-item" key={line.id}>
-                <img src={line.image} alt="" />
+                <img src={line.isBooking ? line.image : products.find((product) => product.title === line.id)?.image ?? line.image} alt="" />
                 <div>
                   <span className="type-badge static">
                     <Icon name={line.isBooking ? "calendar" : "shop"} /> {line.isBooking ? "Booking" : "Shop item"}
